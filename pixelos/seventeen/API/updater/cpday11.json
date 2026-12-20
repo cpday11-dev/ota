@@ -1,1 +1,17 @@
-[]
+[
+  {
+    "datetime": 1797759455,
+    "version": "17.2",
+    "files": [
+      {
+        "filename": "PixelOS_cpday11-17.2-20261220-0938.zip",
+        "os_patch_level": "2026-12-05",
+        "os_sdk_level": 37,
+        "ota_property_files": "payload.bin:3941:2757506963,payload_properties.txt:2757510962:155,care_map.pb:3368:526",
+        "sha256": "7d0e6176d736e13b9794cacf53b0430ff4a278b9e18d26bc903c1e62689ae072",
+        "size": 2757514397,
+        "url": "https://cpday11-ota.hcgstudio.com/pixelos/seventeen/PixelOS_cpday11-17.2-20261220-0938.zip"
+      }
+    ]
+  }
+]
