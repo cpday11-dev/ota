@@ -6,7 +6,7 @@
 - **Online In-App Updater**: Live via `pixelos/seventeen/API/updater/cpday11.json` (HTTP Range enabled on Cloudflare R2).
 - **Flashing Guide**: https://github.com/cpday11-dev/docs/blob/main/pixelos/install.md
 - **Build From Scratch**: https://github.com/cpday11-dev/docs/blob/main/build.md
-- **Package**: Full signed A/B OTA `PixelOS_cpday11-17.2-20261220-0938.zip` (`2.57 GiB` / `2,757,514,397` bytes, 14 partitions in `payload.bin`). Available as a direct single file on Cloudflare R2 and as a 2-part split mirror (`.part00` + `.part01`) on GitHub Releases.
+- **Package**: Full signed A/B OTA `PixelOS_cpday11-17.2-20261220-0938.zip` (`2.57 GiB` / `2,757,514,397` bytes, 14 partitions in `payload.bin`), hosted directly as a single file on Cloudflare R2 (`cpday11-ota.hcgstudio.com`). Bootstrap/recovery images and `copy-partitions-cpday11.zip` are hosted on the GitHub Release.
 - **ZIP SHA-256**: `7d0e6176d736e13b9794cacf53b0430ff4a278b9e18d26bc903c1e62689ae072`
 - **Build ID**: `CP4A.261205.010` (Android 17 QPR2, SDK 37, Security Patch `2026-12-05`)
 - **Kernel**: Self-compiled stamped GKI `6.12.92-android16-6-ga4392e362871-4k` (`KMI_GENERATION=6`, 362/362 vendor modules verified, ZRAM enabled).
