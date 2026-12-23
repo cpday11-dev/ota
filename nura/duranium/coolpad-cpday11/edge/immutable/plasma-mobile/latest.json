@@ -3,16 +3,16 @@
   "device_name": "Coolpad CPDAY11",
   "release": "edge",
   "ui": "plasma-mobile",
-  "version": "20261224.0600",
+  "version": "20261224.0650",
   "kernel": "7.4.0",
-  "usrhash": "dee9db6f74d602d173c5f3335b0f91d964db2e0ef44d21d2ba903141e10a2ec3",
+  "usrhash": "934063163653cdbf6cb6d4261bb66608c853c9c4b01d882749f7ce5438cb270b",
   "ota_base_url": "https://cpday11-ota.hcgstudio.com/nura/duranium/coolpad-cpday11/edge/immutable/plasma-mobile/",
-  "first_flash_url": "https://cpday11-ota.hcgstudio.com/nura/duranium/releases/20261224.0600/nura-duranium-cpday11-20261224.0600-first-flash.zip",
-  "first_flash_sha256": "3787695f384c8c2eecb888d3f4a832ceac9155fc2a89a3587232e9f5d566109c",
+  "first_flash_url": "https://cpday11-ota.hcgstudio.com/nura/duranium/releases/20261224.0650/nura-duranium-cpday11-20261224.0650-first-flash.zip",
+  "first_flash_sha256": "3909d1682af8816f8172d2fc12e675920b1c9e043d7408a145c8fa35f7c1f550",
   "gpg_fingerprint": "E5DA5799A2A1357510EEDEAAFB6140FAD5760500",
   "files": {
-    "usr_verity": "coolpad-cpday11_plasma-mobile_edge_20261224.0600.usr-arm64-verity.64db2e0e-f44d-21d2-ba90-3141e10a2ec3.raw.zst",
-    "usr": "coolpad-cpday11_plasma-mobile_edge_20261224.0600.usr-arm64.dee9db6f-74d6-02d1-73c5-f3335b0f91d9.raw.zst",
-    "uki": "coolpad-cpday11_plasma-mobile_edge_20261224.0600.efi"
+    "usr_verity": "coolpad-cpday11_plasma-mobile_edge_20261224.0650.usr-arm64-verity.c853c9c4-b01d-8827-49f7-ce5438cb270b.raw.zst",
+    "usr": "coolpad-cpday11_plasma-mobile_edge_20261224.0650.usr-arm64.93406316-3653-cdbf-6cb6-d4261bb66608.raw.zst",
+    "uki": "coolpad-cpday11_plasma-mobile_edge_20261224.0650.efi"
   }
 }
