@@ -1,5 +1,26 @@
 # Coolpad CPDAY11 — Nura Duranium Changelog
 
+## 20261225.0148 (2026-12-25) — PanVK Vulkan 1.4 CTS 100% Pass, Kernel VM_BIND & GPU Timestamps, Ubuntu glibc PanVK & Browser/Passkey Stack
+
+- **PanVK Vulkan 1.4 Valhall v9 JM Conformance Fixes (`mesa-vulkan-panfrost 999927.0.0_git20261216-r7`, Mali-G57 MC2)**:
+  - **P0 Crash Fixes**: Fixed sparse attachment NULL dereference and Valhall v9 `vkCmdEndRendering2KHR` NULL function pointer SIGSEGVs (21 crashes resolved).
+  - **Queries & Multiview**: Fixed multiview query pooling/propagation, pipeline statistics, and concurrent queries on v9 JM (202 failures/DeviceLost resolved).
+  - **YCbCr & Descriptor Heap**: Guarded `lower_heap_tex` so non-heap multiplane YCbCr shaders never lose `nir_tex_src_plane` (YCbCr 102/102 + 85/85 pass).
+  - **Geometry / Tessellation / Clip-Cull / Index Bounds**: Fixed empty-VS GS/Tess pipelines, instanced vertex attributes, user clip/cull distances (`PANVK_CULL_IND_SLOT0/1`), 16-bit I/O across GS/TCS/TES, and 64-bit index buffer bounds validation (eliminating kernel `AS0/AS2` GPU page faults).
+  - **Robustness2 (`VK_EXT_robustness2`)**: Added runtime descriptor-aware `va_lower_robust_image2_instr()` on Valhall v9+ inspecting Texture word 0 / Buffer word 7 `RGB Component Order` for exact `(0,0,0,1)` vs `(0,0,0,0)` out-of-bounds and `nullDescriptor` reads (`84/84` pass).
+  - **BC5 Blit Exactness**: Defaulted `VK_FORMAT_BC5_UNORM_BLOCK` compute decode to exact `VK_FORMAT_R8G8_UNORM` via `BC_OUT_UNORM8` (`PANVK_BC7_COMPACT=1` preserves `EAC_R11G11`).
+  - **SPIR-V Large Constant Data (`spirv_assembly.constant_data`)**: Eliminated O(N²) NIR copy-prop / dead-write / load-store-vectorize bottlenecks on 32k–131k element stores and fixed upstream `SpvOpSpecConstantDataKHR` inline-word buffer over-read `SIGBUS` (`8/8` cold-compile pass under `--deqp-watchdog=enable`).
+  - **Arm Mali Waiver #4936 Software Workaround (Valhall v9 NIR)**: Added zero-overhead-when-unused NIR lowering (`va_lower_mirrored_repeat_offset_instr`) detecting `MALI_WRAP_MODE_MIRRORED_REPEAT` at runtime and reducing large texel offsets modulo `2 * mip_extent` (mapping `r == ext` losslessly to `coord + 1.0, off' = 0`), resolving the Mali-G57 hardware erratum across all 504 Khronos Waiver #4936 cases.
+- **Verified Khronos Vulkan CTS `1.4.7.2` & `vkpeak` Results (live installed `20261225.0148`, `/usr/lib/libvulkan_panfrost.so`, 0 kernel GPU faults)**:
+  - **Pass 1 (`cts_new_features.txt`, 5,576 cases / 13 categories)**: **`3,488 / 3,488 (100.00%)`** (`2,088 NotSupported`, `0 Fail`, `0 Crash`, `0 Waived`; up from `3,291 / 3,488 = 94.35%`).
+  - **Pass 2 (`cts_broad_sample.txt`, 6,190 cases / 34 categories)**: **`2,298 / 2,298 (100.00%)`** (`3,892 NotSupported`, `0 Fail`, `0 Crash`, `0 Waived`; up from `2,188 / 2,298 = 95.21%`).
+  - **Arm Mali Waiver #4936 full regression (`waivers.xml`, 504 cases)**: **`504 / 504 (100.00%)`** (`0 Fail`).
+  - **Custom Vulkan 1.4 suite (`vk_full_test` 43 + `vk_test_r2` 9 + `vk_test_r3` 18 non-root & root)**: **`70 / 70 (100.00%)`**, `0` dmesg GPU faults.
+  - **`vkpeak` (Mali-G57 MC2 @ 1.10 GHz)**: `fp32-scalar 70.27 GFLOPS` (99.8% theoretical), `fp16-vec4 138.11 GFLOPS` (98.1%), `int8-dotprod 281.36 GIOPS` (99.9%), `copy-h2d 6.45 GB/s`, `copy-d2d 6.27 GB/s`.
+- **Mainline Linux 7.4 Kernel (`linux-postmarketos-mediatek-g99 7.4-r11`)**: Enabled MT6789 `MFG_TIMESTAMP` (`0x130`) routing into Mali `GPU_TIMESTAMP` (supporting `VK_KHR_calibrated_timestamps`, `VK_KHR_shader_clock`, and `VK_QUERY_TYPE_TIMESTAMP`) and added Panfrost DRM explicit `VM_BIND` UAPI v1.8 for sparse resources and asynchronous VA binding.
+- **Ubuntu 24.04 glibc PanVK Sync (`nura-tricks 1.1.0-r1`)**: Cross-compiled matching `r7` Ubuntu 24.04 glibc `/usr/lib/nura-glibc-vulkan/libvulkan_panfrost.so` (`GLIBC <= 2.38`, SHA-256 `5e1fb00084bb9d40d8ecfd12c5731104e12c2c58c8306593e783e88afd50ccb9`) for Steam / DXVK / container apps.
+- **Browser, Password Manager & Passkey Stack (`device-coolpad-cpday11 1-r29`, `cable-uhid-bridge 0.1.3`)**: Preinstalled Firefox (`mobile-config-firefox`), KeePassXC (`keepassxc-browser` + Firefox native messaging manifest + default config), `cable-uhid-bridge` virtual USB FIDO2/WebAuthn caBLE v2 passkey bridge, updated default MIME handlers, and refreshed Plasma Mobile Folio homescreen defaults.
+
 ## 20261224.1800 (2026-12-24) — Dual Cameras, PanVK Vulkan, Modem/Plasma Fixes & Chinese/English OOBE IME
 
 - **Dual Camera Subsystem (`cpday11-dev/linux` + `libcamera` SoftISP)**: Added MediaTek MT6789 `SENINF` / `CAMSV` CSI-2 capture pipeline, `ET5907` camera PMIC, rear `SC5000CS` (4096×3072) + `GT9772` AF VCM, and front `OV8856` (3280×2464) drivers with corrected Linux DT sensor rotations (`270°` rear / `90°` front), `OV8856` format validation fix, and Panfrost Mali-G57 GPU SoftISP tuning configs. Verified live in `plasma-camera` on both rear and front cameras with full power-domain (`cam`/`cam_rawa`/`cam_rawb`) `off-0` idle recovery.
