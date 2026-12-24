@@ -1,5 +1,25 @@
 # Coolpad CPDAY11 — Nura Duranium Changelog
 
+## 20261225.0518 (2026-12-25) — Full In-Tree MT6789 CONNSYS Stack & Default EDK2 UEFI Boot
+
+- **In-Tree MT6789 CONNSYS Kernel Driver Stack (`linux-postmarketos-mediatek-g99 7.4-r12`, `cpday11-dev/linux` `c735927d8`)**:
+  - Replaced all 6 out-of-tree `mt6789-connsys` modules and userspace `mtk-wmt-init` / `mtk-connsys.service` character-device initialization with a clean 5-patch in-tree Linux 7.4 driver stack (`0` `checkpatch.pl` errors, `0` `W=1` warnings):
+    - `mtk_ccci`: Exported `mtk_ccci_wait_modem_ready()` so CONNSYS automatically defers `CON_PWR_ON` until MD1 completes HS1/HS2, eliminating MCIF exceptions with zero userspace ordering hacks.
+    - `mtk-connsys` (`drivers/soc/mediatek/mtk_connsys/` + DT binding `mediatek,mt6789-connsys.yaml`): Native BTIF UART/APDMA transport with IRQ-safe `dpidle` clock gating (zero IRQ storms), A-die `MT6631` detection, EMI firmware loader, STP full-mode framing, WMT PSM state machine, autonomous sleep statistics, and auxiliary bus child registration.
+    - `btmtk_stp` (`drivers/bluetooth/btmtk_stp.c`): Native BlueZ HCI driver over CONNSYS STP supporting Classic + BLE 5.0, per-device factory BD_ADDR loading (`mediatek/mt6789/BT_Addr`), and clean `s2idle` suspend/resume.
+    - `mtk-connsys-wifi` (`drivers/net/wireless/mediatek/mtk_connsys_wifi/`): Native `mac80211` Wi-Fi driver for `MT6789 SOC2_2` (`MT6631` A-die) with AXI/PDMA ring engine over LK-reserved Wi-Fi EMI DMA pool (`memremap_wc`), N9 RAM firmware & NVRAM (`mediatek/mt6789/WIFI`) loading, Ring 0 802.3 header translation, HW CCMP/GCMP crypto, dual-band 2.4 GHz & 5 GHz HT40 STA support, A-MPDU, and `s2idle` suspend/resume (experimental VHT80 opt-in via `vht_enable=1`).
+  - Upstreamed the MT6789 `MFG_TIMESTAMP` (`0x130`) and Panfrost DRM explicit `VM_BIND` v1.8 patches directly into `cpday11-dev/linux` (`cpday11-7.4`), restoring zero local kernel `.patch` files in `pmaports`.
+- **Real-Hardware Verification (Coolpad CPDAY11, in-tree `7.4` stack)**:
+  - **5 GHz Wi-Fi (Ch 44 / 5220 MHz HT40, WPA3-SAE)**: Auto-connect, DHCPv4 + IPv6 SLAAC, IPv4 Ping min **7.17 ms**, IPv6 Ping min **5.54 ms**, HTTPS download **66.7 Mbps** (`20 MB / 2.40 s`), `14,197/14,197` RX (`fcs=0, icv=0`), `6,945/6,945` TX tokens freed (`0` leaks).
+  - **2.4 GHz Wi-Fi (Ch 11 HT40, WPA3-SAE)**: Auto-connect, IPv4/IPv6 0% loss, `0` RX errors, `0` TX token leaks.
+  - **BlueZ Bluetooth (`hci0`) & 4G LTE Coexistence (`wwan0`)**: Factory BD_ADDR (`DA:08:46:24:30:8A`), live BLE scanning, and concurrent 4G LTE (`state=ready`, `wdt_count=0`, `wwan0` ping 0% loss).
+  - **PSCI `s2idle` Deep Standby (`rtcwake -m freeze -s 8`)**: Clean suspend/resume with ticking CONNSYS sleep counters (`bt`/`wf`), automatic Wi-Fi reconnect, intact BT scanning and 4G LTE connectivity, and zero kernel warnings/errors.
+- **Immutable Device Integration (`device-coolpad-cpday11 1-r30`)**:
+  - Removed obsolete `mtk-connsys.service`, `cpday11-connsys-init`, and `mtk-wmt-init` binary; wired per-device read-only factory NVRAM symlinks (`/usr/lib/firmware/mediatek/mt6789/{WIFI,BT_Addr}` → `/run/ccci_fs/.lower/nvdata/APCFG/APRDEB/{WIFI,BT_Addr}`).
+  - Includes KeePassXC default config (`keepassxc.ini`) and Firefox/desktop MIME defaults (`mimeapps.list`).
+- **Default EDK2 / Project Mu UEFI Bootloader (`boot_edk2.img` + `vendor_boot_edk2.img`)**:
+  - Switched the Android → Nura Duranium first-flash bundle (`package_first_flash.sh`, `flash_nura.sh` / `flash_nura.bat`) from U-Boot to LK-chainloaded **EDK2 / Project Mu (Silicium UEFI)** (`boot_edk2.img` + freshly packed `7.4-r12` `vendor_boot_edk2.img`) with Project Renegade boot logo, native MT6789 UFS HCI, EBBR `EFI_DT_FIXUP_PROTOCOL`, nested `super` GPT auto-discovery (`systemd-boot`), and UEFI Shell / Reboot-to-Fastboot menu.
+
 ## 20261225.0148 (2026-12-25) — PanVK Vulkan 1.4 CTS 100% Pass, Kernel VM_BIND & GPU Timestamps, Ubuntu glibc PanVK & Browser/Passkey Stack
 
 - **PanVK Vulkan 1.4 Valhall v9 JM Conformance Fixes (`mesa-vulkan-panfrost 999927.0.0_git20261216-r7`, Mali-G57 MC2)**:
