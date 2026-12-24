@@ -1,5 +1,14 @@
 # Coolpad CPDAY11 — Nura Duranium Changelog
 
+## 20261224.1800 (2026-12-24) — Dual Cameras, PanVK Vulkan, Modem/Plasma Fixes & Chinese/English OOBE IME
+
+- **Dual Camera Subsystem (`cpday11-dev/linux` + `libcamera` SoftISP)**: Added MediaTek MT6789 `SENINF` / `CAMSV` CSI-2 capture pipeline, `ET5907` camera PMIC, rear `SC5000CS` (4096×3072) + `GT9772` AF VCM, and front `OV8856` (3280×2464) drivers with corrected Linux DT sensor rotations (`270°` rear / `90°` front), `OV8856` format validation fix, and Panfrost Mali-G57 GPU SoftISP tuning configs. Verified live in `plasma-camera` on both rear and front cameras with full power-domain (`cam`/`cam_rawa`/`cam_rawb`) `off-0` idle recovery.
+- **PanVK Vulkan 1.4 (`cpday11-dev/mali-panvk`)**: Added standalone `mesa-vulkan-panfrost` ICD with Mali Valhall v9 (JM / Mali-G57) and Panfrost DRM fixes plus `vulkan-tools`.
+- **Cellular Modem & Network UI Fixes (`cpday11-dev/ModemManager`, `cpday11-dev/plasma-nm`, `cpday11-dev/plasma-mobile`)**: Fixed `mtk-ccci` PDN retry, APN lock, and redundant `CFUN`/`COPS` resets; deduplicated `cpday11-apn-autoprov` logs; fixed `kcm_wifi_mobile` rfkill toggle storm, `kcm_cellularnetwork` mobile data toggle, unmanaged `wlan1` scan/hotspot skipping, Qt 6.12 task switcher, action drawer quick-settings shadowing, and `SignalStrengthIndicator` `wirelessStatus` ReferenceError.
+- **Nura OOBE (`cpday11-dev/nura-oobe`)**: Marks `plasma-mobile-initial-start` complete after OOBE (avoiding cellular PDN re-activation loops), and automatically configures both Chinese and English virtual keyboard layouts (`enabledLocales=zh_CN,en_US` / `zh_TW,en_US`) in `plasmakeyboardrc` when selecting Chinese during first-boot setup.
+- **KDE Discover OTA AppStream Metadata**: Added `eco.nura.duranium.cpday11.metainfo.xml` to OTA releases and `cpday11-ota-source.conf` for native Discover system update display.
+- **Zero-Patch Git Repository Policy**: All modified packages (`linux`, `mali-panvk`, `ModemManager`, `nura-oobe`, `nura-tricks`, `plasma-mobile`, `plasma-nm`) are maintained as clean `cpday11-dev` GitHub forks/repos with full upstream history and zero local `.patch` files in `pmaports`.
+
 ## 20261224.0650 (2026-12-24) — Initial Hardware-Verified Clean Release & First OTA
 
 - **Hardware-Verified First-Boot Flow**: Verified end-to-end on Coolpad CPDAY11 from wiped `userdata` through `cpday11-userdata-init` (automatic per-device LUKS2 + ext4 initialization), non-interactive `systemd-firstboot` (`99-cpday11-non-interactive.conf`), `plymouth.enable=0`, split-DRM KMS auto-detect in `nura-oobe-session`, Chinese Nura OOBE, Chinese Plasma Mobile, and Nura Tricks.
