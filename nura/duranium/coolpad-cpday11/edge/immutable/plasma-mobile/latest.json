@@ -3,12 +3,12 @@
   "device_name": "Coolpad CPDAY11",
   "release": "edge",
   "ui": "plasma-mobile",
-  "version": "20261225.0518",
+  "version": "20261225.2105",
   "kernel": "7.4.0",
-  "usrhash": "c23cb9b4d98f5985a92603a5def61894ae01185fc9415cc594c8bf97175f179e",
+  "usrhash": "cde9888959d78905e9d75a1a7420201cf7b3c1ebe923cd6d0bba5c94ff526eb7",
   "files": {
-    "usr_verity": "coolpad-cpday11_plasma-mobile_edge_20261225.0518.usr-arm64-verity.ae01185f-c941-5cc5-94c8-bf97175f179e.raw.zst",
-    "usr": "coolpad-cpday11_plasma-mobile_edge_20261225.0518.usr-arm64.c23cb9b4-d98f-5985-a926-03a5def61894.raw.zst",
-    "uki": "coolpad-cpday11_plasma-mobile_edge_20261225.0518.efi"
+    "usr_verity": "coolpad-cpday11_plasma-mobile_edge_20261225.2105.usr-arm64-verity.f7b3c1eb-e923-cd6d-0bba-5c94ff526eb7.raw.zst",
+    "usr": "coolpad-cpday11_plasma-mobile_edge_20261225.2105.usr-arm64.cde98889-59d7-8905-e9d7-5a1a7420201c.raw.zst",
+    "uki": "coolpad-cpday11_plasma-mobile_edge_20261225.2105.efi"
   }
 }

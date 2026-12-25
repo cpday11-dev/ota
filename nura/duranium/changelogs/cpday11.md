@@ -1,5 +1,20 @@
 # Coolpad CPDAY11 — Nura Duranium Changelog
 
+## 20261225.2105 (2026-12-25) — Hardware Video Decode/Encode (VDEC/VENC), CONNSYS GPS + `opengps-mtk` & USB-Awake
+
+- **MediaTek MT6789 Hardware Video Codec Suite (`linux-postmarketos-mediatek-g99 7.4-r13`, `cpday11-dev/linux` `7fc1658b4`)**:
+  - **`mt6789-vdec` (`/dev/video3`)**: Full stateful V4L2 M2M hardware video decoder supporting **H.264 / HEVC / VP9 / VP8** (`NV12` / `NM12`) with zero-copy `VIDIOC_EXPBUF` DMA-BUF export and direct **Firefox V4L2 / `libavcodec`** hardware decoding (`gfxtest v4l2 -d /dev/video3` → `V4L2_SUPPORTED=TRUE`, `H264 HEVC VP90 VP80` → `NV12 NM12`).
+  - **`mt6789-venc` (`/dev/video2`)**: Full V4L2 M2M hardware video encoder supporting **H.264 / HEVC / VP8** paired with packaged VPU firmware (`cpday11-venc-fw`).
+  - **Real-Hardware Verification**: End-to-end VENC→VDEC hardware loopback at **720p H.264 (100.2 fps)** & **720p HEVC (104.0 fps)** plus **1080p VP9 (50.9 fps)** & **720p VP8 (99.1 fps)** via `/usr/lib/libavcodec.so.63` with 100% bit-exact output and 0 VDEC/VENC IOMMU faults.
+- **In-Tree MT6789 CONNSYS GPS + Open-Source `opengps-mtk` & Geoclue Integration (`opengps-mtk 0_git20261110-r1`, `device-coolpad-cpday11 1-r33`)**:
+  - Added in-tree `mtk-connsys-gps` (`/dev/stpgps`) driver managing CONNSYS EMI, `VCN28`, `WMT_OP_FUNC_CTRL(GPS)`, and `GPIO25` external GPS LNA.
+  - Packaged and enabled open-source `opengps-mtk` (`opengps.service`) driving MT6789 `MOET_L1_DSP_0007_0115` firmware with safe minimal MT6789 `FE08` configuration (avoiding MT6755 RF tuning fields that disrupt shared `MT6631` A-die Wi-Fi/Bluetooth RF), broadcasting NMEA to `/run/opengps/gps0` (pty) and `/run/opengps/nmea.sock` (Geoclue Unix socket).
+  - Configured Geoclue (`/etc/geoclue/conf.d/90-cpday11-opengps.conf`) with `network-nmea` (`/run/opengps/nmea.sock`) and disabled unsupported `modem-gps`. Verified live with `where-am-i` (end-to-end `GPS GGA+RMC` + GeoIP/3GPP/Wi-Fi fallback) and full concurrent 5 GHz/2.4 GHz Wi-Fi (0% loss, 1.6–13.1 ms) + BlueZ BLE scanning across warm reboots.
+- **USB-Connected Suspend Inhibitor (`device-coolpad-cpday11 1-r33`)**:
+  - Added `cpday11-usb-awake.service` + udev sync rules (`95-cpday11-usb-awake.rules`) holding a `systemd-inhibit --what=sleep` lock automatically whenever USB power/data is attached.
+- **Alpine `edge` Dependency Sync**:
+  - Rebuilt `mesa-vulkan-panfrost 999927.0.0_git20261216-r7` against Alpine `edge` `libdisplay-info 0.4.0`.
+
 ## 20261225.0518 (2026-12-25) — Full In-Tree MT6789 CONNSYS Stack & Default EDK2 UEFI Boot
 
 - **In-Tree MT6789 CONNSYS Kernel Driver Stack (`linux-postmarketos-mediatek-g99 7.4-r12`, `cpday11-dev/linux` `c735927d8`)**:

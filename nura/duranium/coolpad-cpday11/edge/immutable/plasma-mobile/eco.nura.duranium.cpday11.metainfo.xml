@@ -21,6 +21,12 @@
     <name>cpday11-dev</name>
   </developer>
   <releases>
+    <release version="20261225.2105" date="2026-12-25" type="development">
+      <description>
+        <p>Full MediaTek MT6789 V4L2 M2M hardware video decode (mt6789-vdec stateful H.264 / HEVC / VP9 / VP8 with zero-copy DMA-BUF export and Firefox V4L2/libavcodec acceleration) and hardware video encode (mt6789-venc H.264 / HEVC / VP8 with VPU firmware); in-tree MT6789 CONNSYS GPS (/dev/stpgps) driver paired with open-source opengps-mtk daemon (safe minimal MT6789 FE08 configuration preserving full 2.4/5 GHz Wi-Fi and Bluetooth coexistence) and Geoclue NMEA socket integration; automatic USB-connected suspend inhibitor (cpday11-usb-awake); and Mesa PanVK rebuilt against Alpine edge libdisplay-info 0.4.</p>
+        <p xml:lang="zh-CN">新增联发科 MT6789 硬件视频解码（mt6789-vdec，支持 H.264/HEVC/VP9/VP8 有状态 V4L2 M2M、零拷贝 DMA-BUF 导出与 Firefox 硬解）与硬件视频编码（mt6789-venc，支持 H.264/HEVC/VP8）；新增主线树内 CONNSYS GPS（/dev/stpgps）驱动并预装开源定位引擎 opengps-mtk（针对 MT6789 启用安全最小 FE08 配置，完整保障 2.4/5 GHz Wi-Fi 与蓝牙射频并发共存）并接入 Geoclue NMEA 定位服务；新增连接 USB 时自动阻止系统休眠（cpday11-usb-awake）；同步针对 Alpine edge libdisplay-info 0.4 重编 Mesa PanVK。</p>
+      </description>
+    </release>
     <release version="20261225.0518" date="2026-12-25" type="development">
       <description>
         <p>Full in-tree MediaTek MT6789 CONNSYS kernel driver stack (mtk-connsys core/BTIF/STP/WMT, btmtk_stp native BlueZ Bluetooth, and mtk-connsys-wifi dual-band 2.4 GHz / 5 GHz HT40 mac80211 Wi-Fi verified at 66.7 Mbps with PSCI s2idle deep standby and 4G LTE coexistence), replacing all out-of-tree CONNSYS modules and legacy userspace mtk-wmt-init services; zero local kernel patches in pmaports; and default EDK2 / Project Mu UEFI bootloader in the first-flash bundle.</p>
